@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Yplex SMP | Store</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/6.9.96/css/materialdesignicons.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="shortcut icon" href="favicon.png">
+
+    <style>
+        @font-face {
+            font-family: "GenesisMinecraft";
+            src: url("https://cdn.jsdelivr.net/gh/IdreesInc/Minecraft-Font@v1.0/Minecraft.otf") format("opentype");
+            font-display: swap;
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: "GenesisMinecraft";
+            src: url("https://cdn.jsdelivr.net/gh/IdreesInc/Minecraft-Font@v1.0/Minecraft-Bold.otf") format("opentype");
+            font-display: swap;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        html, body, .page-wrapper {
+            margin: 0;
+            padding: 0;
+            background-color: #101320 !important;
+            color: silver;
+            font-family: 'proxima-nova', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overscroll-behavior-y: none;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a, a:hover {
+            color: #fff;
+            text-decoration: none !important;
+        }
+
+        .head {
+            padding: 48px 20px 20px;
+            text-align: center;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            background: #00b4ff;
+            color: #fff;
+            font-family: 'GenesisMinecraft', monospace;
+            font-size: 24px;
+            font-weight: 700;
+            outline: 1px solid rgba(255,255,255,.08);
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: .05em;
+            margin: 12px 0 8px;
+            font-family: 'GenesisMinecraft', monospace;
+            color: #F4F4F5;
+        }
+
+        .hero-tag {
+            font-size: 14px;
+            color: rgba(255,255,255,0.58);
+            font-family: 'GenesisMinecraft', monospace;
+            margin-bottom: 14px;
+        }
+
+        .hip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #232734;
+            border: 1px solid rgba(255,255,255,.08);
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .hip code {
+            font-family: 'GenesisMinecraft', monospace;
+            font-size: 15px;
+            color: #429aff;
+            background: none;
+            padding: 0;
+        }
+
+        .hip:hover {
+            border-color: #429aff;
+            background: #2b3040;
+        }
+
+        .hip.copied code, .hip.copied .copy-icon {
+            color: #4ADE80 !important;
+        }
+
+        .store-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .store-nav a {
+            padding: 9px 18px;
+            background: #232734;
+            border: 1px solid rgba(255,255,255,.08);
+            color: #c3c6d1;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .store-nav a:hover, .store-nav a.active {
+            color: #429aff;
+            border-color: #429aff;
+        }
+
+        /* Store layout (scoped to .dn) */
+        .dn {
+            --bg: #101320;
+            --tile: #232734;
+            --tile-hi: #2a2f3f;
+            --b4: #036fff;
+            --b5: #0149e3;
+            --p4: #8f30de;
+            --p5: #7a22c4;
+            --pur: #B34BFF;
+            --sky: #00a6ff;
+            --t2: #b9c0d1;
+            --t3: #9aa1b6;
+            --ln: rgba(255,255,255,.16);
+            --foc: #ffc42b;
+            --mc: 'GenesisMinecraft', monospace;
+            color: #fff;
+            text-align: left;
+        }
+
+        .dn *, .dn *::before, .dn *::after { box-sizing: border-box; }
+        .dn [hidden] { display: none !important; }
+        .dn button, .dn input { font: inherit; color: inherit; border-radius: 0; margin: 0; -webkit-appearance: none; appearance: none; }
+        .dn button { border: 0; background: none; padding: 0; cursor: pointer; }
+        .dn button:focus-visible, .dn a:focus-visible { outline: 2px solid var(--foc); outline-offset: 2px; }
+        .dn p { margin: 0; }
+
+        .dn-page { max-width: 1164px; margin: 0 auto; padding: 8px 32px 64px; flex: 1; width: 100%; }
+        .dn-h { display: flex; align-items: center; gap: 14px; margin: 26px 0 18px; }
+        .dn-h::after { content: ""; flex: 1; height: 1px; background: var(--ln); }
+        .dn-h h2 { margin: 0; font: 400 21px/1.1 var(--mc); letter-spacing: .5px; color: #fff; }
+
+        .dn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .dn-grid.sh { gap: 16px; }
+
+        .dn-c {
+            position: relative;
+            display: grid;
+            justify-items: center;
+            align-content: space-between;
+            text-align: center;
+            padding: 22px 16px 18px;
+            background: var(--tile);
+            border: 1px solid rgba(255,255,255,.07);
+            transition: background .24s, border-color .24s, box-shadow .24s, transform .26s cubic-bezier(.34,1.56,.64,1);
+        }
+
+        .dn-c:hover {
+            background: var(--tile-hi);
+            border-color: rgba(255,255,255,.2);
+            transform: translateY(-4px);
+            box-shadow: 0 4px 0 rgba(0,0,0,.45);
+        }
+
+        .dn-nm, .dn-amt { font: bold 27px/1.1 var(--mc); color: #fff; }
+        .dn .pl { color: var(--sky); }
+        .dn .sh-t, .dn-amt { color: var(--pur); }
+
+        .dn-perks { list-style: none; margin: 15px 0 24px; padding: 0; display: grid; gap: 10px; font: 400 15.5px/1.2 var(--mc); color: var(--t2); }
+        .dn-perks b { font-weight: 400; color: var(--sky); margin-right: 4px; }
+
+        .dn-was { min-height: 20px; margin-top: 4px; font: 400 15.5px/1.2 var(--mc); color: #6b7186; }
+        .dn-was span { color: var(--pur); margin-left: 8px; }
+
+        .dn-pile { height: 190px; width: 100%; display: flex; align-items: center; justify-content: center; }
+        .dn-shard-icon { font-size: 72px; color: var(--pur); transition: transform .26s cubic-bezier(.34,1.56,.64,1); }
+        .dn-c:hover .dn-shard-icon { transform: translateY(-2px) scale(1.08); }
+
+        .dn-pay { display: flex; gap: 6px; width: 100%; }
+        .dn .dn-buy { flex: 1; padding: 12px 10px; background: var(--b5); color: #fff; font: 400 20px/26px var(--mc); white-space: nowrap; text-align: center; }
+        .dn .dn-buy::after { content: ""; position: absolute; inset: 0; }
+        .dn-buy small { font-size: 13px; color: inherit; }
+        .dn .dn-gift { position: relative; z-index: 1; flex: none; width: 50px; display: grid; place-items: center; background: var(--b5); color: #fff; }
+        .dn-c:hover .dn-buy, .dn .dn-gift:hover { background: var(--b4); }
+        .dn .sh .dn-buy, .dn .sh .dn-gift { background: var(--p5); }
+        .dn .sh .dn-c:hover .dn-buy, .dn .sh .dn-gift:hover { background: var(--p4); }
+
+        .dn-bun { grid-template-columns: auto minmax(0,1fr) minmax(200px,260px); justify-items: stretch; align-items: center; align-content: center; text-align: left; gap: 20px; padding: 16px 20px; border-left: 4px solid #d63a3a; }
+        .dn-bun-icon { font-size: 48px; color: #ff6b6b; }
+        .dn-tag { display: block; font: 400 12px/1.3 var(--mc); letter-spacing: .5px; color: #ff6b6b; margin-bottom: 5px; }
+        .dn-ln { display: block; font: bold 22px/1.2 var(--mc); color: #fff; }
+        .dn-ln i { font-style: normal; font-weight: 400; color: var(--t3); margin: 0 6px; }
+
+        /* Cart & drawer */
+        .dn .dn-cart { position: fixed; right: 24px; bottom: 24px; z-index: 900; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--b5); color: #fff; font: 400 16px/1.2 var(--mc); box-shadow: 0 4px 0 rgba(0,0,0,.45); }
+        .dn .dn-cart:hover { background: var(--b4); }
+        .dn-cart b { min-width: 24px; padding: 3px 6px; background: #fff; color: #0149e3; font-weight: 400; text-align: center; }
+
+        .co-back { position: fixed; inset: 0; z-index: 1000; background: rgba(8,10,15,.62); opacity: 0; transition: opacity .24s; }
+        .co-back.in { opacity: 1; }
+        .co { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1001; width: min(440px,100%); margin: 0; display: flex; flex-direction: column; background: var(--tile); border-left: 1px solid rgba(255,255,255,.1); box-shadow: -8px 0 0 rgba(0,0,0,.25); outline: 0; transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+        .co.in { transform: none; }
+        html.co-lock, html.co-lock body { overflow: hidden; }
+        .co-hd { display: flex; align-items: center; padding: 14px 14px 14px 22px; border-bottom: 1px solid var(--ln); }
+        .co-hd h2 { flex: 1; margin: 0; font: 400 21px/1.1 var(--mc); letter-spacing: .5px; color: #fff; }
+        .dn .co-x { width: 40px; height: 40px; font-size: 28px; line-height: 1; color: var(--t2); }
+        .co-bd { flex: 1; overflow-y: auto; padding: 20px 22px 8px; }
+        .co-sec { margin: 0 0 22px; }
+        .co-lab { display: block; margin: 0 0 8px; color: var(--t2); }
+        .co-line + .co-line { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ln); }
+        .co-item { display: grid; grid-template-columns: 56px minmax(0,1fr) auto; align-items: center; gap: 4px 12px; }
+        .co-pic { grid-row: span 2; width: 56px; height: 56px; display: grid; place-items: center; background: var(--bg); border: 1px solid rgba(255,255,255,.07); font-size: 24px; color: var(--sky); }
+        .co-nm { font: bold 18px/1.2 var(--mc); }
+        .co-pr { font: 400 18px/1 var(--mc); }
+        .co-sub { grid-column: 2/4; font-size: 13px; color: var(--t3); }
+        .dn .co-lk { color: var(--t3); text-decoration: underline; }
+        .co-qrow { display: flex; align-items: center; gap: 14px; margin-top: 12px; font-size: 13px; color: var(--t3); }
+        .co-q { display: inline-flex; height: 36px; background: var(--bg); border: 1px solid var(--ln); }
+        .dn .co-q button { width: 38px; font: 400 18px/1 var(--mc); }
+        .dn .co-q input { width: 44px; border: 0; background: none; text-align: center; font: 400 16px/34px var(--mc); padding: 0; }
+        .co-seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ln); background: var(--bg); }
+        .dn .co-seg button { padding: 10px 8px; color: var(--t2); font-weight: 600; }
+        .dn .co-seg button[aria-pressed=true] { background: var(--b5); color: #fff; }
+        .dn .sh .co-seg button[aria-pressed=true] { background: var(--p5); }
+        .co-ed { display: inline-flex; margin-top: 12px; border: 1px solid var(--ln); background: var(--bg); }
+        .dn .co-ed button { padding: 7px 16px; color: var(--t3); font-weight: 600; font-size: 14px; }
+        .dn .co-ed button[aria-pressed=true] { background: var(--tile-hi); color: #fff; }
+        .co-in { display: flex; align-items: center; gap: 10px; height: 46px; margin: 8px 0 0; padding: 0 12px; background: var(--bg); border: 1px solid var(--ln); }
+        .dn .co-in input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: 0; padding: 0; }
+        .co-err { margin-top: 6px !important; font-size: 13px; color: #ff7b7b; }
+        .co-hint { margin-top: 6px !important; font-size: 13px; color: var(--t3); }
+        .co-ft { padding: 14px 22px 18px; border-top: 1px solid var(--ln); }
+        .co-tot { display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--t2); text-align: right; }
+        .co-tot b { display: block; font: 400 24px/1 var(--mc); color: #fff; }
+        .dn .co-pay { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px 20px; background: var(--b5); color: #fff; font: 700 18px/1.2 sans-serif; }
+        .dn .sh .co-pay { background: var(--p5); }
+        .co-note { margin-top: 10px !important; text-align: center; font-size: 12px; color: var(--t3); }
+        .co-empty { padding: 40px 0; text-align: center; color: var(--t2); }
+
+        /* Footer & modals */
+        #foot { color: grey; padding: 36px 20px; border-top: 1px solid rgba(255,255,255,.06); }
+        #foot .container { display: flex; justify-content: center; text-align: center; }
+        #foot .copyright { display: flex; flex-direction: column; align-items: center; color: #70757a; }
+        .copyright-text > span { font-size: 22px; font-family: 'GenesisMinecraft', monospace; color: #fff; }
+        .copyright-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; font-size: 11px; }
+        .copyright-links > a { color: #7a7a7a !important; font-family: 'GenesisMinecraft', monospace; cursor: pointer; }
+        .copyright-links > a:hover { color: #fff !important; }
+        .modal-content { background-color: #101320 !important; border: 1px solid rgba(255,255,255,0.08) !important; border-radius: 0 !important; color: #d3d3d3; }
+        .modal-header { padding: 20px; color: #fff !important; border-color: rgba(255,255,255,0.08) !important; }
+        .modal-header .close { color: grey !important; opacity: .75; }
+        .modal-body { max-height: 70vh; overflow-y: auto; font-size: 14px; line-height: 1.6; }
+        .modal-body a { color: #036fff; }
+
+        @media (max-width: 760px) {
+            .dn-page { padding: 0 16px 48px; }
+            .dn-grid { grid-template-columns: 1fr; }
+            .dn-grid.sh { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .dn-bun { grid-template-columns: auto minmax(0,1fr); }
+            .dn-bun .dn-pay { grid-column: 1/-1; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="head">
+        <a href="index.html" class="logo-badge">YP</a>
+        <h1 class="hero-title">Store</h1>
+        <div class="hero-tag">Upgrade your experience on Yplex SMP</div>
+        <button id="copy" type="button" class="hip" onclick="copyIP()" aria-label="Copy server IP address">
+            <code>yplexsmp.net</code>
+            <span class="copy-icon"><i class="mdi mdi-content-copy"></i></span>
+        </button>
+        <nav class="store-nav">
+            <a href="index.html"><i class="mdi mdi-home"></i> Home</a>
+            <a href="store.html" class="active"><i class="mdi mdi-store"></i> Store</a>
+            <a href="https://discord.gg/dWBU2vke7X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i> Discord</a>
+        </nav>
+    </div>
+
+    <div class="dn dn-page" id="dnPage">
+        <section aria-label="Seasonal Bundle">
+            <div class="dn-c dn-bun" data-kind="bundle" data-id="7901324" data-price="19.99" data-name="Seasonal Bundle">
+                <i class="mdi mdi-package-variant-closed dn-bun-icon"></i>
+                <span>
+                    <span class="dn-tag">SEASONAL BUNDLE</span>
+                    <span class="dn-ln">Yplex<span class="pl">+++</span><i>+</i><span class="sh-t">5,000 Shards</span></span>
+                </span>
+                <span class="dn-pay">
+                    <button type="button" class="dn-buy">$19.99<small>/mo</small></button>
+                    <button type="button" class="dn-gift" title="Gift" aria-label="Gift Seasonal Bundle"><i class="mdi mdi-gift"></i></button>
+                </span>
+            </div>
+        </section>
+
+        <section aria-labelledby="dnRanksH">
+            <div class="dn-h"><h2 id="dnRanksH">RANKS</h2></div>
+            <div class="dn-grid">
+                <div class="dn-c" data-kind="rank" data-id="5999412" data-price="4.99" data-name="Yplex+">
+                    <span class="dn-nm">Yplex<span class="pl">+</span></span>
+                    <ul class="dn-perks"><li><b>9</b> Home Slots</li><li><b>45</b> Auction Slots</li><li><b>45</b> Order Slots</li></ul>
+                    <span class="dn-pay">
+                        <button type="button" class="dn-buy">$4.99<small>/mo</small></button>
+                        <button type="button" class="dn-gift" title="Gift" aria-label="Gift Yplex+"><i class="mdi mdi-gift"></i></button>
+                    </span>
+                </div>
+                <div class="dn-c" data-kind="rank" data-id="7446586" data-price="9.99" data-name="Yplex++">
+                    <span class="dn-nm">Yplex<span class="pl">++</span></span>
+                    <ul class="dn-perks"><li><b>27</b> Home Slots</li><li><b>90</b> Auction Slots</li><li><b>90</b> Order Slots</li></ul>
+                    <span class="dn-pay">
+                        <button type="button" class="dn-buy">$9.99<small>/mo</small></button>
+                        <button type="button" class="dn-gift" title="Gift" aria-label="Gift Yplex++"><i class="mdi mdi-gift"></i></button>
+                    </span>
+                </div>
+                <div class="dn-c" data-kind="rank" data-id="7446588" data-price="14.99" data-name="Yplex+++">
+                    <span class="dn-nm">Yplex<span class="pl">+++</span></span>
+                    <ul class="dn-perks"><li><b>90</b> Home Slots</li><li><b>90</b> Auction Slots</li><li><b>90</b> Order Slots</li></ul>
+                    <span class="dn-pay">
+                        <button type="button" class="dn-buy">$14.99<small>/mo</small></button>
+                        <button type="button" class="dn-gift" title="Gift" aria-label="Gift Yplex+++"><i class="mdi mdi-gift"></i></button>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="dnShardsH">
+            <div class="dn-h"><h2 id="dnShardsH">SHARDS</h2></div>
+            <div class="dn-grid sh">
+                <div class="dn-c" data-kind="shards" data-id="7446855" data-price="0.99" data-name="400 Shards" data-amount="400">
+                    <span class="dn-amt">400</span><span class="dn-was"></span>
+                    <span class="dn-pile"><i class="mdi mdi-diamond-stone dn-shard-icon"></i></span>
+                    <span class="dn-pay"><button type="button" class="dn-buy">$0.99</button><button type="button" class="dn-gift" title="Gift"><i class="mdi mdi-gift"></i></button></span>
+                </div>
+                <div class="dn-c" data-kind="shards" data-id="7446857" data-price="4.99" data-name="2,500 Shards" data-amount="2,500">
+                    <span class="dn-amt">2,500</span><span class="dn-was"></span>
+                    <span class="dn-pile"><i class="mdi mdi-diamond-stone dn-shard-icon"></i></span>
+                    <span class="dn-pay"><button type="button" class="dn-buy">$4.99</button><button type="button" class="dn-gift" title="Gift"><i class="mdi mdi-gift"></i></button></span>
+                </div>
+                <div class="dn-c" data-kind="shards" data-id="7446858" data-price="9.99" data-name="5,500 Shards" data-amount="5,500" data-base="5,000" data-bonus="+10%">
+                    <span class="dn-amt">5,500</span><span class="dn-was"><s>5,000</s><span>+10%</span></span>
+                    <span class="dn-pile"><i class="mdi mdi-diamond-stone dn-shard-icon"></i></span>
+                    <span class="dn-pay"><button type="button" class="dn-buy">$9.99</button><button type="button" class="dn-gift" title="Gift"><i class="mdi mdi-gift"></i></button></span>
+                </div>
+                <div class="dn-c" data-kind="shards" data-id="7446861" data-price="19.99" data-name="12,000 Shards" data-amount="12,000" data-base="10,000" data-bonus="+20%">
+                    <span class="dn-amt">12,000</span><span class="dn-was"><s>10,000</s><span>+20%</span></span>
+                    <span class="dn-pile"><i class="mdi mdi-diamond-stone dn-shard-icon"></i></span>
+                    <span class="dn-pay"><button type="button" class="dn-buy">$19.99</button><button type="button" class="dn-gift" title="Gift"><i class="mdi mdi-gift"></i></button></span>
+                </div>
+                <div class="dn-c" data-kind="shards" data-id="7446862" data-price="49.99" data-name="32,000 Shards" data-amount="32,000" data-base="25,000" data-bonus="+28%">
+                    <span class="dn-amt">32,000</span><span class="dn-was"><s>25,000</s><span>+28%</span></span>
+                    <span class="dn-pile"><i class="mdi mdi-diamond-stone dn-shard-icon"></i></span>
+                    <span class="dn-pay"><button type="button" class="dn-buy">$49.99</button><button type="button" class="dn-gift" title="Gift"><i class="mdi mdi-gift"></i></button></span>
+                </div>
+                <div class="dn-c" data-kind="shards" data-id="7446865" data-price="99.99" data-name="70,000 Shards" data-amount="70,000" data-base="50,000" data-bonus="+40%">
+                    <span class="dn-amt">70,000</span><span class="dn-was"><s>50,000</s><span>+40%</span></span>
+                    <span class="dn-pile"><i class="mdi mdi-diamond-stone dn-shard-icon"></i></span>
+                    <span class="dn-pay"><button type="button" class="dn-buy">$99.99</button><button type="button" class="dn-gift" title="Gift"><i class="mdi mdi-gift"></i></button></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="dn" id="dnUi" data-cur="USD">
+        <button type="button" class="dn-cart" id="dnCart" hidden>Cart <b id="dnCount"></b><span id="dnSum"></span></button>
+        <div class="co-back" id="coBack" hidden></div>
+        <form class="co" id="co" role="dialog" aria-modal="true" aria-labelledby="coT" tabindex="-1" hidden novalidate>
+            <div class="co-hd"><h2 id="coT">CHECKOUT</h2><button class="co-x" type="button" data-close aria-label="Close">&times;</button></div>
+            <div class="co-bd">
+                <div class="co-sec" id="coLines"></div>
+                <div class="co-sec" id="coWhoSec">
+                    <span class="co-lab">Who's it for?</span>
+                    <div class="co-seg">
+                        <button type="button" data-for="me" aria-pressed="true">For me</button>
+                        <button type="button" data-for="gift" aria-pressed="false">Gift</button>
+                    </div>
+                    <div class="co-ed">
+                        <button type="button" data-ed="java" aria-pressed="true">Java</button>
+                        <button type="button" data-ed="bedrock" aria-pressed="false">Bedrock</button>
+                    </div>
+                    <label class="co-in">
+                        <input id="coWho" type="text" name="ign" maxlength="17" placeholder="Minecraft username">
+                    </label>
+                    <p class="co-err" id="coWhoErr" role="alert"></p>
+                    <p class="co-hint" id="coHint">Java username, exactly as it is in game.</p>
+                </div>
+            </div>
+            <div class="co-ft" id="coFoot">
+                <div class="co-tot"><span>Total</span><span><b id="coTot"></b></span></div>
+                <button class="co-pay" type="submit" id="coPay">Continue</button>
+                <p class="co-err" id="coErr" role="alert"></p>
+                <p class="co-note">Configure your Tebex checkout URL or webhook to complete orders.</p>
+            </div>
+        </form>
+    </div>
+
+    <div id="foot">
+        <div class="container">
+            <section class="copyright">
+                <div class="copyright-text"><span>yplexsmp.net</span></div>
+                <small>Not associated with Mojang or Microsoft</small>
+                <div class="copyright-links">
+                    <a data-toggle="modal" data-target="#privacy">Privacy Policy</a>
+                    <a data-toggle="modal" data-target="#support">Support</a>
+                    <a data-toggle="modal" data-target="#terms">Terms of Service</a>
+                    <a data-toggle="modal" data-target="#refunds">Refund Policy</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div class="modal fade" id="support" tabindex="-1" role="dialog">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Support</h4></div>
+        <div class="modal-body"><p>Need help with a purchase? Open a ticket in our Discord: <a href="https://discord.gg/dWBU2vke7X" target="_blank" rel="noopener noreferrer">discord.gg/dWBU2vke7X</a>.</p></div>
+    </div></div>
+</div>
+<div class="modal fade" id="privacy" tabindex="-1" role="dialog">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Yplex SMP Privacy Policy</h4></div>
+        <div class="modal-body"><p>We store minimal account identifiers (Minecraft UUID, username, IP logs, and support transcripts) for moderation and order fulfillment.</p></div>
+    </div></div>
+</div>
+<div class="modal fade" id="terms" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+        <div class="modal-header"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Terms of Service</h4></div>
+        <div class="modal-body"><p>By using Yplex SMP (yplexsmp.net) and its store, you agree to follow server rules. Virtual items remain property of Yplex SMP.</p></div>
+    </div></div>
+</div>
+<div class="modal fade" id="refunds" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+        <div class="modal-header"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Refund Policy</h4></div>
+        <div class="modal-body"><p>Digital purchases are generally final once delivered. Contact support in Discord before opening any payment dispute.</p></div>
+    </div></div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script>
+    function copyIP() {
+        var ip = 'yplexsmp.net';
+        var el = document.getElementById('copy');
+        var code = el.querySelector('code');
+        var orig = code.textContent;
+        navigator.clipboard.writeText(ip).then(function() {
+            el.classList.add('copied');
+            code.textContent = 'IP Copied!';
+            setTimeout(function() {
+                el.classList.remove('copied');
+                code.textContent = orig;
+            }, 1800);
+        });
+    }
+
+    (function() {
+        var CAT = {};
+        document.querySelectorAll('#dnPage [data-id]').forEach(function(el) {
+            CAT[el.dataset.id] = {
+                id: el.dataset.id,
+                kind: el.dataset.kind,
+                price: parseFloat(el.dataset.price),
+                name: el.dataset.name,
+                q: 1
+            };
+        });
+
+        var lines = [];
+        var gift = false;
+        var ed = 'java';
+        var co = document.getElementById('co');
+        var back = document.getElementById('coBack');
+        var cartBtn = document.getElementById('dnCart');
+        var who = document.getElementById('coWho');
+
+        function total() {
+            return lines.reduce(function(sum, l) { return sum + l.price * l.q; }, 0);
+        }
+
+        function render() {
+            var count = lines.reduce(function(s, l) { return s + l.q; }, 0);
+            var t = total();
+            var linesEl = document.getElementById('coLines');
+
+            if (!lines.length) {
+                linesEl.innerHTML = '<p class="co-empty">Your cart is empty.</p>';
+            } else {
+                linesEl.innerHTML = lines.map(function(l, i) {
+                    return '<div class="co-line"><div class="co-item">' +
+                        '<span class="co-pic"><i class="mdi mdi-cube-outline"></i></span>' +
+                        '<span class="co-nm">' + l.name + '</span>' +
+                        '<span class="co-pr">$' + (l.price * l.q).toFixed(2) + '</span>' +
+                        '<span class="co-sub"><button type="button" class="co-lk" data-rm="' + i + '">Remove</button></span>' +
+                        '</div>' + (l.kind === 'shards' ?
+                        '<div class="co-qrow"><span class="co-q"><button type="button" data-q="-1" data-i="' + i + '">-</button><input type="text" readonly value="' + l.q + '"><button type="button" data-q="1" data-i="' + i + '">+</button></span></div>' : '') +
+                        '</div>';
+                }).join('');
+            }
+
+            document.getElementById('coWhoSec').hidden = !lines.length;
+            document.getElementById('coFoot').hidden = !lines.length;
+            document.getElementById('coTot').textContent = '$' + t.toFixed(2);
+            document.getElementById('coPay').textContent = (gift ? 'Gift for ' : 'Pay ') + '$' + t.toFixed(2);
+            cartBtn.hidden = !count || co.classList.contains('in');
+            document.getElementById('dnCount').textContent = count;
+            document.getElementById('dnSum').textContent = '$' + t.toFixed(2);
+        }
+
+        function openDrawer() {
+            co.hidden = back.hidden = false;
+            void co.offsetWidth;
+            co.classList.add('in');
+            back.classList.add('in');
+            document.documentElement.classList.add('co-lock');
+            render();
+        }
+
+        function closeDrawer() {
+            co.classList.remove('in');
+            back.classList.remove('in');
+            document.documentElement.classList.remove('co-lock');
+            setTimeout(function() {
+                if (!co.classList.contains('in')) co.hidden = back.hidden = true;
+                render();
+            }, 260);
+        }
+
+        document.getElementById('dnPage').addEventListener('click', function(e) {
+            var btn = e.target.closest('.dn-buy, .dn-gift');
+            if (!btn) return;
+            var card = btn.closest('[data-id]');
+            var item = CAT[card.dataset.id];
+            gift = btn.classList.contains('dn-gift');
+
+            if (item.kind === 'shards') {
+                var existing = lines.find(function(x) { return x.id === item.id; });
+                if (existing) existing.q = Math.min(50, existing.q + 1);
+                else lines.push(Object.assign({}, item));
+            } else {
+                lines = lines.filter(function(x) { return x.kind === 'shards'; });
+                lines.unshift(Object.assign({}, item));
+            }
+            openDrawer();
+        });
+
+        cartBtn.addEventListener('click', openDrawer);
+        back.addEventListener('click', closeDrawer);
+        co.querySelector('[data-close]').addEventListener('click', closeDrawer);
+
+        co.addEventListener('click', function(e) {
+            var btn = e.target.closest('button');
+            if (!btn || btn.type === 'submit') return;
+            if (btn.dataset.rm !== undefined) lines.splice(+btn.dataset.rm, 1);
+            if (btn.dataset.q !== undefined) {
+                var l = lines[+btn.dataset.i];
+                if (l) l.q = Math.max(1, Math.min(50, l.q + +btn.dataset.q));
+            }
+            if (btn.dataset.for) {
+                gift = btn.dataset.for === 'gift';
+                co.querySelectorAll('[data-for]').forEach(function(b) {
+                    b.setAttribute('aria-pressed', String((b.dataset.for === 'gift') === gift));
+                });
+            }
+            if (btn.dataset.ed) {
+                ed = btn.dataset.ed;
+                co.querySelectorAll('[data-ed]').forEach(function(b) {
+                    b.setAttribute('aria-pressed', String(b.dataset.ed === ed));
+                });
+                document.getElementById('coHint').textContent = ed === 'bedrock'
+                    ? 'Bedrock username (starts with a dot, e.g. .PlayerName).'
+                    : 'Java username, exactly as it is in game.';
+            }
+            render();
+        });
+
+        co.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = who.value.trim();
+            var err = document.getElementById('coWhoErr');
+            if (!name) {
+                err.textContent = 'Enter a Minecraft username first.';
+                who.focus();
+                return;
+            }
+            err.textContent = '';
+            document.getElementById('coErr').textContent = 'Ready to connect to your Yplex SMP Tebex store for ' + name + ' (' + ed + ').';
+        });
+    })();
+</script>
+</body>
+</html>
